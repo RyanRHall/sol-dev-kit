@@ -28,4 +28,4 @@ jobs:
           echo "PATH=$PATH" >> "$GITHUB_ENV"
 
       - name: Run Solhint
-        run: solhint 'src/**/*.sol'
+        run: bun solhint 'src/**/*.sol'
