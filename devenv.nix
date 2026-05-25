@@ -1,4 +1,4 @@
-{ pkgs, lib, config, inputs, ... }:
+{ pkgs, ... }:
 
 {
   packages = [
@@ -20,6 +20,13 @@
   languages.python.uv.enable = true;
   languages.python.uv.sync.enable = true;
   languages.python.venv.enable = true;
+
+  languages.go.enable = true;
+
+  tasks."devenv:go:install" = {
+    exec = "go install tool";
+    before = [ "devenv:enterShell" ];
+  };
 
   tasks."devenv:solidity:soldeer" = {
     exec = "forge soldeer install";
