@@ -23,6 +23,7 @@ out/
 /broadcast
 
 # env files
+.envrc
 .env
 
 # macOS files
