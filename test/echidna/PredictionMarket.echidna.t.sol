@@ -38,7 +38,7 @@ contract PredictionMarketFuzz is BaseFuzz {
         TOKEN.approve(address(MARKET), type(uint256).max);
     }
 
-    function deposit(uint16 amount) public prankRandomUser {
+    function deposit(uint16 amount) public asUser {
         MARKET.deposit(MARKET_ID, amount);
     }
 
@@ -50,15 +50,15 @@ contract PredictionMarketFuzz is BaseFuzz {
         hevm.stopPrank();
     }
 
-    function redeem(uint16 amount) public prankRandomUser {
+    function redeem(uint16 amount) public asUser {
         MARKET.redeem(MARKET_ID, amount);
     }
 
-    function claim() public prankRandomUser {
+    function claim() public asUser {
         MARKET.claim(MARKET_ID);
     }
 
-    function transfer(uint256 receiverSeed, uint16 amount, bool isYes) public prankRandomUser {
+    function transfer(uint256 receiverSeed, uint16 amount, bool isYes) public asUser {
         PredictionMarket.Market memory market = MARKET.getMarket(MARKET_ID);
 
         uint256 tokenID = isYes ? market.yesID : market.noID;

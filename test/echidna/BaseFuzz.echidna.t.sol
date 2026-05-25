@@ -1,4 +1,4 @@
-pragma solidity ^0.8.20;
+pragma solidity ^0.8.4;
 
 interface IHevm {
     function prank(address) external;
@@ -9,9 +9,14 @@ interface IHevm {
 
 contract BaseFuzz {
     IHevm internal hevm = IHevm(address(0x7109709ECfa91a80626fF3989D68f67F5b1DD12D));
+    address internal admin = makeAddr("Admin");
     address[3] internal users = [makeAddr("User 1"), makeAddr("User 2"), makeAddr("User 3")];
-    uint256 private randNonce = 0;
-    address private currentUser;
+    address private currentUser = users[0];
+
+    /// @notice Public, fuzzable function to change the current user
+    function changeUser(uint256 index) public {
+        currentUser = users[index % users.length];
+    }
 
     function makeAddr(string memory label) internal returns (address) {
         address addr = address(uint160(uint256(keccak256(bytes(label)))));
@@ -23,12 +28,15 @@ contract BaseFuzz {
         return currentUser;
     }
 
-    modifier prankRandomUser() {
-        uint256 pseudoRandomIndex = uint256(keccak256(abi.encodePacked(++randNonce))) % users.length;
-        currentUser = users[pseudoRandomIndex];
-        hevm.startPrank(users[pseudoRandomIndex]);
+    modifier asAdmin() {
+        hevm.startPrank(admin);
         _;
         hevm.stopPrank();
-        currentUser = address(0);
+    }
+
+    modifier asUser() {
+        hevm.startPrank(currentUser);
+        _;
+        hevm.stopPrank();
     }
 }
