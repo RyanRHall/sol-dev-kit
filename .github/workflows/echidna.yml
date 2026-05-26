@@ -1,10 +1,10 @@
-name: Test
+name: Fuzz
 
 on: pull_request
 
 jobs:
   check:
-    name: Echidna Fuzz
+    name: Echidna
     runs-on: ubuntu-latest
     permissions:
       contents: write
