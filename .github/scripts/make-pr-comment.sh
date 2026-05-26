@@ -17,7 +17,7 @@ if [[ "$3" == "--link" ]]; then
   output=$6
   {
     write_header
-    echo "[Download ${label}](${url}) from this workflow run."
+    echo "[View ${label}](${url})"
     echo ""
   } > "$output"
 elif [[ "$3" == "--no-report" ]]; then

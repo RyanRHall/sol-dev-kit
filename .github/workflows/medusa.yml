@@ -7,9 +7,9 @@ jobs:
     name: Medusa Fuzz
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pull-requests: write
-      actions: write
+      pages: write
     defaults:
       run:
         shell: devenv shell bash -- -e {0}
@@ -46,24 +46,29 @@ jobs:
             echo "has_html=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Upload coverage report
+      - name: Stage coverage for GitHub Pages
         if: steps.coverage.outputs.has_html == 'true'
-        id: coverage-artifact
-        uses: actions/upload-artifact@v4
+        id: pages
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: .github/scripts/stage-pages-report.sh medusa "${{ steps.coverage.outputs.report_path }}" "$PR_NUMBER"
+
+      - name: Publish coverage to GitHub Pages
+        if: steps.coverage.outputs.has_html == 'true'
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          name: medusa-coverage-report
-          path: ${{ steps.coverage.outputs.report_path }}
-          if-no-files-found: error
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ steps.pages.outputs.publish_dir }}
+          destination_dir: ${{ steps.pages.outputs.destination_dir }}
+          keep_files: true
 
       - name: Wrap output
         shell: bash
-        env:
-          ARTIFACT_URL: ${{ steps.coverage-artifact.outputs.artifact-url }}
         run: |
           if [[ "${{ steps.coverage.outputs.has_html }}" == "true" ]]; then
-            url="${ARTIFACT_URL:-${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}}"
             .github/scripts/make-pr-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
-              --link "$url" "Medusa coverage report" medusa-comment.md
+              --link "${{ steps.pages.outputs.page_url }}" "Medusa coverage report" medusa-comment.md
           else
             .github/scripts/make-pr-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
               --no-report medusa-comment.md
