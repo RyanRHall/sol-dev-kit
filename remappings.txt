@@ -1,4 +1,5 @@
 @openzeppelin-contracts/=dependencies/@openzeppelin-contracts-5.6.1/
+@recon/chimera/=dependencies/recon-fuzz-chimera-0.1.4/src/
 @src/=src/
 @test/=test/
 forge-std/=dependencies/forge-std-1.15.0/src/

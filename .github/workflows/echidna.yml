@@ -1,13 +1,15 @@
-name: Test
+name: Fuzz
 
 on: pull_request
 
 jobs:
   check:
-    name: Echidna Fuzz
+    name: Echidna
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
+      pull-requests: write
+      pages: write
     defaults:
       run:
         shell: devenv shell bash -- -e {0}
@@ -30,4 +32,57 @@ jobs:
         run: forge compile
 
       - name: Run Echidna
-        run: echidna test/echidna/PredictionMarket.echidna.t.sol --contract PredictionMarketFuzz --config echidna.yaml --format text
+        id: echidna
+        continue-on-error: true
+        run: echidna test/fuzz/PredictionMarket.fuzz.t.sol --contract PredictionMarketFuzz --config echidna.yaml --format text 2>&1 | tee echidna-output.txt
+
+      - name: Select coverage report
+        id: coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$(ls -1t echidna-corpus/covered.*.html 2>/dev/null | head -n 1 || true)"
+          if [[ -n "$report" ]]; then
+            echo "has_html=true" >> "$GITHUB_OUTPUT"
+            echo "report_path=$report" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_html=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stage coverage for GitHub Pages
+        if: steps.coverage.outputs.has_html == 'true'
+        id: pages
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: .github/scripts/stage-pages-report.sh echidna "${{ steps.coverage.outputs.report_path }}" "$PR_NUMBER"
+
+      - name: Publish coverage to GitHub Pages
+        if: steps.coverage.outputs.has_html == 'true'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ steps.pages.outputs.publish_dir }}
+          destination_dir: ${{ steps.pages.outputs.destination_dir }}
+          keep_files: true
+
+      - name: Wrap output
+        shell: bash
+        run: |
+          if [[ "${{ steps.coverage.outputs.has_html }}" == "true" ]]; then
+            .github/scripts/make-link-comment.sh "${{ steps.echidna.outcome }}" "Echidna Fuzz Coverage" \
+              "${{ steps.pages.outputs.page_url }}" "Echidna coverage report" echidna-comment.md
+          else
+            .github/scripts/make-link-comment.sh "${{ steps.echidna.outcome }}" "Echidna Fuzz Coverage" \
+              --no-report echidna-comment.md
+          fi
+
+      - name: Comment PR
+        uses: marocchino/sticky-pull-request-comment@v3
+        with:
+          header: echidna
+          path: echidna-comment.md
+
+      - name: Fail on findings
+        if: steps.echidna.outcome == 'failure'
+        run: exit 1

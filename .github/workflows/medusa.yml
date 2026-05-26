@@ -1,0 +1,85 @@
+name: Fuzz
+
+on: pull_request
+
+jobs:
+  check:
+    name: Medusa
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      pages: write
+    defaults:
+      run:
+        shell: devenv shell bash -- -e {0}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v31
+
+      - uses: cachix/cachix-action@v16
+        with:
+          name: devenv
+
+      - name: Install devenv
+        shell: bash
+        run: nix profile add nixpkgs#devenv
+
+      - name: Run Medusa
+        id: medusa
+        continue-on-error: true
+        run: medusa fuzz
+
+      - name: Select coverage report
+        id: coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="crytic-export/coverage/coverage_report.html"
+          if [[ -f "$report" ]]; then
+            echo "has_html=true" >> "$GITHUB_OUTPUT"
+            echo "report_path=$report" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_html=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stage coverage for GitHub Pages
+        if: steps.coverage.outputs.has_html == 'true'
+        id: pages
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: .github/scripts/stage-pages-report.sh medusa "${{ steps.coverage.outputs.report_path }}" "$PR_NUMBER"
+
+      - name: Publish coverage to GitHub Pages
+        if: steps.coverage.outputs.has_html == 'true'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ steps.pages.outputs.publish_dir }}
+          destination_dir: ${{ steps.pages.outputs.destination_dir }}
+          keep_files: true
+
+      - name: Wrap output
+        shell: bash
+        run: |
+          if [[ "${{ steps.coverage.outputs.has_html }}" == "true" ]]; then
+            .github/scripts/make-link-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
+              "${{ steps.pages.outputs.page_url }}" "Medusa coverage report" medusa-comment.md
+          else
+            .github/scripts/make-link-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
+              --no-report medusa-comment.md
+          fi
+
+      - name: Comment PR
+        uses: marocchino/sticky-pull-request-comment@v3
+        with:
+          header: medusa
+          path: medusa-comment.md
+
+      - name: Fail on findings
+        if: steps.medusa.outcome == 'failure'
+        run: exit 1
