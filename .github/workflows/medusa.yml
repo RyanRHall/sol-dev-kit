@@ -67,10 +67,10 @@ jobs:
         shell: bash
         run: |
           if [[ "${{ steps.coverage.outputs.has_html }}" == "true" ]]; then
-            .github/scripts/make-pr-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
-              --link "${{ steps.pages.outputs.page_url }}" "Medusa coverage report" medusa-comment.md
+            .github/scripts/make-link-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
+              "${{ steps.pages.outputs.page_url }}" "Medusa coverage report" medusa-comment.md
           else
-            .github/scripts/make-pr-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
+            .github/scripts/make-link-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
               --no-report medusa-comment.md
           fi
 

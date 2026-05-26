@@ -70,10 +70,10 @@ jobs:
         shell: bash
         run: |
           if [[ "${{ steps.coverage.outputs.has_html }}" == "true" ]]; then
-            .github/scripts/make-pr-comment.sh "${{ steps.echidna.outcome }}" "Echidna Fuzz Coverage" \
-              --link "${{ steps.pages.outputs.page_url }}" "Echidna coverage report" echidna-comment.md
+            .github/scripts/make-link-comment.sh "${{ steps.echidna.outcome }}" "Echidna Fuzz Coverage" \
+              "${{ steps.pages.outputs.page_url }}" "Echidna coverage report" echidna-comment.md
           else
-            .github/scripts/make-pr-comment.sh "${{ steps.echidna.outcome }}" "Echidna Fuzz Coverage" \
+            .github/scripts/make-link-comment.sh "${{ steps.echidna.outcome }}" "Echidna Fuzz Coverage" \
               --no-report echidna-comment.md
           fi
 

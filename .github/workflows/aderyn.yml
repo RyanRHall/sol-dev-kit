@@ -41,7 +41,7 @@ jobs:
 
       - name: Wrap output
         shell: bash
-        run: .github/scripts/make-pr-comment.sh "${{ steps.aderyn.outcome }}" "Aderyn Analysis" report.md aderyn-comment.md
+        run: .github/scripts/make-dropdown-comment.sh "${{ steps.aderyn.outcome }}" "Aderyn Analysis" report.md aderyn-comment.md
 
       - name: Comment PR
         uses: marocchino/sticky-pull-request-comment@v3
