@@ -32,6 +32,9 @@ contract PredictionMarket is ERC1155, Ownable, ERC1155Holder {
         COLLATERAL_TOKEN = collateralToken;
     }
 
+    /// @notice Returns whether this contract supports a given interface ID
+    /// @param interfaceId The interface identifier to check
+    /// @return True if the interface is supported, false otherwise
     function supportsInterface(bytes4 interfaceId) public view virtual override(ERC1155Holder, ERC1155) returns (bool) {
         return interfaceId == type(IERC1155Receiver).interfaceId || interfaceId == type(IERC1155).interfaceId
             || interfaceId == type(IERC1155MetadataURI).interfaceId || super.supportsInterface(interfaceId);
