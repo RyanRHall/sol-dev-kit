@@ -21,24 +21,22 @@ contract PredictionMarketFuzz is BaseFuzz {
 
         TOKEN = new TestERC20();
 
-        hevm.startPrank(MARKET_OWNER);
+        vm.startPrank(MARKET_OWNER);
         MARKET = new PredictionMarket(TOKEN);
         MARKET_ID = MARKET.createMarket(ORACLE);
-        hevm.stopPrank();
+        vm.stopPrank();
 
         for (uint256 i; i < users.length; i++) {
             TOKEN.mint(users[i], 1000 ether);
-            hevm.startPrank(users[i]);
+            vm.startPrank(users[i]);
             TOKEN.approve(address(MARKET), type(uint256).max);
             MARKET.setApprovalForAll(address(MARKET), true);
-            hevm.stopPrank();
+            vm.stopPrank();
         }
     }
 
     function deposit(uint16 amount) public asUser {
         MARKET.deposit(MARKET_ID, amount);
-
-        _check_invariants();
     }
 
     function resolve(bool isYes) public {
@@ -46,23 +44,17 @@ contract PredictionMarketFuzz is BaseFuzz {
 
         PredictionMarket.Market memory market = MARKET.getMarket(MARKET_ID);
         uint256 winningID = isYes ? market.yesID : market.noID;
-        hevm.startPrank(ORACLE);
+        vm.startPrank(ORACLE);
         MARKET.resolve(MARKET_ID, winningID);
-        hevm.stopPrank();
-
-        _check_invariants();
+        vm.stopPrank();
     }
 
     function redeem(uint16 amount) public asUser {
         MARKET.redeem(MARKET_ID, amount);
-
-        _check_invariants();
     }
 
     function claim() public asUser {
         MARKET.claim(MARKET_ID);
-
-        _check_invariants();
     }
 
     function transfer(uint256 receiverSeed, uint16 amount, bool isYes) public asUser {
@@ -72,52 +64,38 @@ contract PredictionMarketFuzz is BaseFuzz {
         address receiver = users[receiverSeed % users.length];
 
         MARKET.safeTransferFrom(getCurrentUser(), receiver, tokenID, amount, "");
-
-        _check_invariants();
     }
 
     function supplyLiquidity(uint16 yesAmount, uint16 noAmount) public asUser {
         MARKET.supplyLiquidity(MARKET_ID, yesAmount, noAmount);
-
-        _check_invariants();
     }
 
     function withdrawLiquidity(uint16 amount) public asUser {
         MARKET.withdrawLiquidity(MARKET_ID, amount);
-
-        _check_invariants();
     }
 
     function swap(uint16 amountIn, bool isYes) public asUser {
         PredictionMarket.Market memory market = MARKET.getMarket(MARKET_ID);
         MARKET.swap(MARKET_ID, isYes ? market.yesID : market.noID, amountIn);
-
-        _check_invariants();
     }
 
     /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/
     /*                         INVARIANTS                         */
     /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/
 
-    function _check_invariants() private view {
-        _check_market_id_is_valid();
-        _check_USDC_supply_is_consistent();
-        _check_collateral_and_position_supplies_are_consistent();
-    }
-
-    function _check_market_id_is_valid() private view {
+    function check_market_id_is_valid() public view {
         PredictionMarket.Market memory market = MARKET.getMarket(MARKET_ID);
         assert(market.winningID == 0 || market.winningID == market.yesID || market.winningID == market.noID);
     }
 
-    function _check_USDC_supply_is_consistent() private view {
+    function check_USDC_supply_is_consistent() public view {
         assert(
             TOKEN.balanceOf(users[0]) + TOKEN.balanceOf(users[1]) + TOKEN.balanceOf(users[2])
                     + TOKEN.balanceOf(address(MARKET)) == TOKEN.totalSupply()
         );
     }
 
-    function _check_collateral_and_position_supplies_are_consistent() private view {
+    function check_collateral_and_position_supplies_are_consistent() public view {
         PredictionMarket.Market memory market = MARKET.getMarket(MARKET_ID);
 
         uint256 yesSupply = MARKET.balanceOf(users[0], market.yesID) + MARKET.balanceOf(users[1], market.yesID)
