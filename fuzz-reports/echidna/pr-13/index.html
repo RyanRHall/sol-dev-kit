@@ -571,7 +571,7 @@ footer {
                     </div>
                     <div class="stat-card">
                         <div class="stat-title">Total Lines</div>
-                        <div class="stat-value">5549</div>
+                        <div class="stat-value">5552</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-title">Coverage</div>
@@ -21935,149 +21935,149 @@ footer {
                                     <td class="row-line-number">34</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr class="row-line-uncovered">
+                                <tr>
                                     <td class="row-line-number">35</td>
+                                    <td class="row-source"><pre>    /// @notice Returns whether this contract supports a given interface ID</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">36</td>
+                                    <td class="row-source"><pre>    /// @param interfaceId The interface identifier to check</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">37</td>
+                                    <td class="row-source"><pre>    /// @return True if the interface is supported, false otherwise</pre></td>
+                                </tr>
+                                <tr class="row-line-uncovered">
+                                    <td class="row-line-number">38</td>
                                     <td class="row-source"><pre>    function supportsInterface(bytes4 interfaceId) public view virtual override(ERC1155Holder, ERC1155) returns (bool) {</pre></td>
                                 </tr>
                                 <tr class="row-line-uncovered">
-                                    <td class="row-line-number">36</td>
+                                    <td class="row-line-number">39</td>
                                     <td class="row-source"><pre>        return interfaceId == type(IERC1155Receiver).interfaceId || interfaceId == type(IERC1155).interfaceId</pre></td>
                                 </tr>
                                 <tr class="row-line-uncovered">
-                                    <td class="row-line-number">37</td>
+                                    <td class="row-line-number">40</td>
                                     <td class="row-source"><pre>            || interfaceId == type(IERC1155MetadataURI).interfaceId || super.supportsInterface(interfaceId);</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">38</td>
-                                    <td class="row-source"><pre>    }</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">39</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">40</td>
-                                    <td class="row-source"><pre>    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/</pre></td>
-                                </tr>
-                                <tr>
                                     <td class="row-line-number">41</td>
-                                    <td class="row-source"><pre>    /*                          MARKETS                           */</pre></td>
+                                    <td class="row-source"><pre>    }</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">42</td>
-                                    <td class="row-source"><pre>    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">43</td>
-                                    <td class="row-source"><pre></pre></td>
+                                    <td class="row-source"><pre>    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">44</td>
-                                    <td class="row-source"><pre>    /// @notice Creates a new prediction market with yes/no outcome tokens</pre></td>
+                                    <td class="row-source"><pre>    /*                          MARKETS                           */</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">45</td>
-                                    <td class="row-source"><pre>    /// @param oracle The address authorized to resolve this market</pre></td>
+                                    <td class="row-source"><pre>    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">46</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">47</td>
+                                    <td class="row-source"><pre>    /// @notice Creates a new prediction market with yes/no outcome tokens</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">48</td>
+                                    <td class="row-source"><pre>    /// @param oracle The address authorized to resolve this market</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">49</td>
                                     <td class="row-source"><pre>    /// @return The unique ID of the newly created market</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">47</td>
+                                    <td class="row-line-number">50</td>
                                     <td class="row-source"><pre>    function createMarket(address oracle) external onlyOwner returns (uint256) {</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">48</td>
+                                    <td class="row-line-number">51</td>
                                     <td class="row-source"><pre>        uint256 nonce = s_nonce;</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">49</td>
+                                    <td class="row-line-number">52</td>
                                     <td class="row-source"><pre>        uint256 marketID = _newID(nonce);</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">50</td>
+                                    <td class="row-line-number">53</td>
                                     <td class="row-source"><pre>        uint256 yesID = _newID(nonce + 1);</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">51</td>
+                                    <td class="row-line-number">54</td>
                                     <td class="row-source"><pre>        uint256 noID = _newID(nonce + 2);</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">52</td>
+                                    <td class="row-line-number">55</td>
                                     <td class="row-source"><pre>        uint256 liquidityID = _newID(nonce + 3);</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">53</td>
+                                    <td class="row-line-number">56</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">54</td>
+                                    <td class="row-line-number">57</td>
                                     <td class="row-source"><pre>        s_markets[marketID] =</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">55</td>
+                                    <td class="row-line-number">58</td>
                                     <td class="row-source"><pre>            Market({yesID: yesID, noID: noID, winningID: 0, liquidityID: liquidityID, lpSupply: 0, oracle: oracle});</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">56</td>
-                                    <td class="row-source"><pre>        s_nonce = nonce + 4;</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">57</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">58</td>
-                                    <td class="row-source"><pre>        return marketID;</pre></td>
-                                </tr>
-                                <tr>
                                     <td class="row-line-number">59</td>
-                                    <td class="row-source"><pre>    }</pre></td>
+                                    <td class="row-source"><pre>        s_nonce = nonce + 4;</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">60</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">61</td>
-                                    <td class="row-source"><pre>    /// @notice Deposits collateral to mint equal amounts of yes and no tokens</pre></td>
+                                    <td class="row-source"><pre>        return marketID;</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">62</td>
-                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to deposit into</pre></td>
+                                    <td class="row-source"><pre>    }</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">63</td>
-                                    <td class="row-source"><pre>    /// @param amount The number of yes/no token pairs to mint</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">64</td>
-                                    <td class="row-source"><pre>    function deposit(uint256 marketID, uint256 amount) external {</pre></td>
+                                    <td class="row-source"><pre>    /// @notice Deposits collateral to mint equal amounts of yes and no tokens</pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">65</td>
-                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
+                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to deposit into</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">66</td>
-                                    <td class="row-source"><pre></pre></td>
+                                    <td class="row-source"><pre>    /// @param amount The number of yes/no token pairs to mint</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">67</td>
-                                    <td class="row-source"><pre>        require(market.winningID == 0, &quot;market closed&quot;);</pre></td>
+                                    <td class="row-source"><pre>    function deposit(uint256 marketID, uint256 amount) external {</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">68</td>
+                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">68</td>
+                                    <td class="row-line-number">69</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">69</td>
-                                    <td class="row-source"><pre>        _mint(msg.sender, market.yesID, amount, &quot;&quot;);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
                                     <td class="row-line-number">70</td>
-                                    <td class="row-source"><pre>        _mint(msg.sender, market.noID, amount, &quot;&quot;);</pre></td>
+                                    <td class="row-source"><pre>        require(market.winningID == 0, &quot;market closed&quot;);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">71</td>
@@ -22085,107 +22085,107 @@ footer {
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">72</td>
-                                    <td class="row-source"><pre>        COLLATERAL_TOKEN.safeTransferFrom(msg.sender, address(this), amount * 1 ether);</pre></td>
+                                    <td class="row-source"><pre>        _mint(msg.sender, market.yesID, amount, &quot;&quot;);</pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">73</td>
-                                    <td class="row-source"><pre>    }</pre></td>
+                                    <td class="row-source"><pre>        _mint(msg.sender, market.noID, amount, &quot;&quot;);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">74</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">75</td>
-                                    <td class="row-source"><pre>    /// @notice Resolves a market by setting the winning outcome token</pre></td>
+                                    <td class="row-source"><pre>        COLLATERAL_TOKEN.safeTransferFrom(msg.sender, address(this), amount * 1 ether);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">76</td>
-                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to resolve</pre></td>
+                                    <td class="row-source"><pre>    }</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">77</td>
-                                    <td class="row-source"><pre>    /// @param winningID The token ID of the winning outcome (must be yesID or noID)</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">78</td>
-                                    <td class="row-source"><pre>    function resolve(uint256 marketID, uint256 winningID) external {</pre></td>
+                                    <td class="row-source"><pre>    /// @notice Resolves a market by setting the winning outcome token</pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">79</td>
-                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
+                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to resolve</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">80</td>
-                                    <td class="row-source"><pre></pre></td>
+                                    <td class="row-source"><pre>    /// @param winningID The token ID of the winning outcome (must be yesID or noID)</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">81</td>
-                                    <td class="row-source"><pre>        require(market.oracle == msg.sender, &quot;invalid oracle&quot;);</pre></td>
+                                    <td class="row-source"><pre>    function resolve(uint256 marketID, uint256 winningID) external {</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">82</td>
-                                    <td class="row-source"><pre>        require(winningID == market.yesID || winningID == market.noID, &quot;invalid winning ID&quot;);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">83</td>
-                                    <td class="row-source"><pre>        require(market.winningID == 0, &quot;market already resolved&quot;);</pre></td>
+                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">84</td>
+                                    <td class="row-line-number">83</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">85</td>
-                                    <td class="row-source"><pre>        s_markets[marketID].winningID = winningID;</pre></td>
+                                    <td class="row-line-number">84</td>
+                                    <td class="row-source"><pre>        require(market.oracle == msg.sender, &quot;invalid oracle&quot;);</pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">85</td>
+                                    <td class="row-source"><pre>        require(winningID == market.yesID || winningID == market.noID, &quot;invalid winning ID&quot;);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">86</td>
-                                    <td class="row-source"><pre>    }</pre></td>
+                                    <td class="row-source"><pre>        require(market.winningID == 0, &quot;market already resolved&quot;);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">87</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">88</td>
-                                    <td class="row-source"><pre>    /// @notice Redeems equal amounts of yes and no tokens for collateral before resolution</pre></td>
+                                    <td class="row-source"><pre>        s_markets[marketID].winningID = winningID;</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">89</td>
-                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to redeem from</pre></td>
+                                    <td class="row-source"><pre>    }</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">90</td>
-                                    <td class="row-source"><pre>    /// @param amount The number of yes/no token pairs to burn</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">91</td>
-                                    <td class="row-source"><pre>    function redeem(uint256 marketID, uint256 amount) external {</pre></td>
+                                    <td class="row-source"><pre>    /// @notice Redeems equal amounts of yes and no tokens for collateral before resolution</pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">92</td>
-                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
+                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to redeem from</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">93</td>
-                                    <td class="row-source"><pre></pre></td>
+                                    <td class="row-source"><pre>    /// @param amount The number of yes/no token pairs to burn</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">94</td>
-                                    <td class="row-source"><pre>        require(market.winningID == 0, &quot;market closed&quot;);</pre></td>
+                                    <td class="row-source"><pre>    function redeem(uint256 marketID, uint256 amount) external {</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">95</td>
+                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">95</td>
+                                    <td class="row-line-number">96</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">96</td>
-                                    <td class="row-source"><pre>        _burn(msg.sender, market.yesID, amount);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
                                     <td class="row-line-number">97</td>
-                                    <td class="row-source"><pre>        _burn(msg.sender, market.noID, amount);</pre></td>
+                                    <td class="row-source"><pre>        require(market.winningID == 0, &quot;market closed&quot;);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">98</td>
@@ -22193,43 +22193,43 @@ footer {
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">99</td>
-                                    <td class="row-source"><pre>        COLLATERAL_TOKEN.safeTransfer(msg.sender, amount * 1 ether);</pre></td>
+                                    <td class="row-source"><pre>        _burn(msg.sender, market.yesID, amount);</pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">100</td>
-                                    <td class="row-source"><pre>    }</pre></td>
+                                    <td class="row-source"><pre>        _burn(msg.sender, market.noID, amount);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">101</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">102</td>
-                                    <td class="row-source"><pre>    /// @notice Claims collateral by burning winning outcome tokens after resolution</pre></td>
+                                    <td class="row-source"><pre>        COLLATERAL_TOKEN.safeTransfer(msg.sender, amount * 1 ether);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">103</td>
-                                    <td class="row-source"><pre>    /// @param marketID The ID of the resolved market to claim from</pre></td>
+                                    <td class="row-source"><pre>    }</pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">104</td>
-                                    <td class="row-source"><pre>    function claim(uint256 marketID) external {</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">105</td>
-                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
+                                    <td class="row-source"><pre>    /// @notice Claims collateral by burning winning outcome tokens after resolution</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">106</td>
-                                    <td class="row-source"><pre></pre></td>
+                                    <td class="row-source"><pre>    /// @param marketID The ID of the resolved market to claim from</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">107</td>
-                                    <td class="row-source"><pre>        uint256 claimable = balanceOf(msg.sender, market.winningID);</pre></td>
+                                    <td class="row-source"><pre>    function claim(uint256 marketID) external {</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">108</td>
-                                    <td class="row-source"><pre>        _burn(msg.sender, market.winningID, claimable);</pre></td>
+                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">109</td>
@@ -22237,335 +22237,335 @@ footer {
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">110</td>
-                                    <td class="row-source"><pre>        COLLATERAL_TOKEN.safeTransfer(msg.sender, claimable * 1 ether);</pre></td>
+                                    <td class="row-source"><pre>        uint256 claimable = balanceOf(msg.sender, market.winningID);</pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">111</td>
-                                    <td class="row-source"><pre>    }</pre></td>
+                                    <td class="row-source"><pre>        _burn(msg.sender, market.winningID, claimable);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">112</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">113</td>
-                                    <td class="row-source"><pre>    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/</pre></td>
+                                    <td class="row-source"><pre>        COLLATERAL_TOKEN.safeTransfer(msg.sender, claimable * 1 ether);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">114</td>
-                                    <td class="row-source"><pre>    /*                            AMM                             */</pre></td>
+                                    <td class="row-source"><pre>    }</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">115</td>
-                                    <td class="row-source"><pre>    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">116</td>
-                                    <td class="row-source"><pre></pre></td>
+                                    <td class="row-source"><pre>    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">117</td>
-                                    <td class="row-source"><pre>    /// @notice Supplies yes and no tokens as liquidity and receives LP tokens</pre></td>
+                                    <td class="row-source"><pre>    /*                            AMM                             */</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">118</td>
-                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to supply liquidity to</pre></td>
+                                    <td class="row-source"><pre>    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">119</td>
-                                    <td class="row-source"><pre>    /// @param yesAmount The amount of yes tokens to deposit</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">120</td>
-                                    <td class="row-source"><pre>    /// @param noAmount The amount of no tokens to deposit</pre></td>
+                                    <td class="row-source"><pre>    /// @notice Supplies yes and no tokens as liquidity and receives LP tokens</pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">121</td>
-                                    <td class="row-source"><pre>    function supplyLiquidity(uint256 marketID, uint256 yesAmount, uint256 noAmount) external {</pre></td>
+                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to supply liquidity to</pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">122</td>
-                                    <td class="row-source"><pre>        require(yesAmount &gt; 0 &amp;&amp; noAmount &gt; 0, &quot;zero amounts&quot;);</pre></td>
+                                    <td class="row-source"><pre>    /// @param yesAmount The amount of yes tokens to deposit</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">123</td>
-                                    <td class="row-source"><pre></pre></td>
+                                    <td class="row-source"><pre>    /// @param noAmount The amount of no tokens to deposit</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">124</td>
+                                    <td class="row-source"><pre>    function supplyLiquidity(uint256 marketID, uint256 yesAmount, uint256 noAmount) external {</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">125</td>
+                                    <td class="row-source"><pre>        require(yesAmount &gt; 0 &amp;&amp; noAmount &gt; 0, &quot;zero amounts&quot;);</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">126</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">127</td>
                                     <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">125</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">126</td>
-                                    <td class="row-source"><pre>        require(market.yesID != 0, &quot;market DNE&quot;);</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">127</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
                                     <td class="row-line-number">128</td>
-                                    <td class="row-source"><pre>        uint256[] memory ids = new uint256[](2);</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">129</td>
-                                    <td class="row-source"><pre>        (ids[0], ids[1]) = (market.yesID, market.noID);</pre></td>
+                                    <td class="row-source"><pre>        require(market.yesID != 0, &quot;market DNE&quot;);</pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">130</td>
-                                    <td class="row-source"><pre>        uint256[] memory amounts = new uint256[](2);</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">131</td>
-                                    <td class="row-source"><pre>        (amounts[0], amounts[1]) = (yesAmount, noAmount);</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">132</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">133</td>
-                                    <td class="row-source"><pre>        uint256 yesReserve = balanceOf(address(this), market.yesID);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">134</td>
-                                    <td class="row-source"><pre>        uint256 noReserve = balanceOf(address(this), market.noID);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">135</td>
-                                    <td class="row-source"><pre>        uint256 lpOwed;</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">136</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">137</td>
-                                    <td class="row-source"><pre>        if (market.lpSupply == 0) {</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">138</td>
-                                    <td class="row-source"><pre>            lpOwed = Math.sqrt(yesAmount * noAmount);</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">139</td>
-                                    <td class="row-source"><pre>        } else {</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">140</td>
-                                    <td class="row-source"><pre>            lpOwed = Math.min(yesAmount * market.lpSupply / yesReserve, noAmount * market.lpSupply / noReserve);</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">141</td>
-                                    <td class="row-source"><pre>        }</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">142</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">143</td>
-                                    <td class="row-source"><pre>        s_markets[marketID].lpSupply = market.lpSupply + lpOwed;</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">144</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">145</td>
-                                    <td class="row-source"><pre>        _safeBatchTransferFrom(msg.sender, address(this), ids, amounts, &quot;&quot;);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">146</td>
-                                    <td class="row-source"><pre>        _mint(msg.sender, market.liquidityID, lpOwed, &quot;&quot;);</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">147</td>
-                                    <td class="row-source"><pre>    }</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">148</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">149</td>
-                                    <td class="row-source"><pre>    /// @notice Burns LP tokens to withdraw a proportional share of yes and no tokens</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">150</td>
-                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to withdraw liquidity from</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">151</td>
-                                    <td class="row-source"><pre>    /// @param amount The amount of LP tokens to burn</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">152</td>
-                                    <td class="row-source"><pre>    function withdrawLiquidity(uint256 marketID, uint256 amount) external {</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">153</td>
-                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">154</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">155</td>
-                                    <td class="row-source"><pre>        uint256 yesReserve = balanceOf(address(this), market.yesID);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">156</td>
-                                    <td class="row-source"><pre>        uint256 noReserve = balanceOf(address(this), market.noID);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">157</td>
-                                    <td class="row-source"><pre>        uint256 yesOwed = (yesReserve * amount) / market.lpSupply;</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">158</td>
-                                    <td class="row-source"><pre>        uint256 noOwed = (noReserve * amount) / market.lpSupply;</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">159</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">160</td>
                                     <td class="row-source"><pre>        uint256[] memory ids = new uint256[](2);</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">161</td>
+                                    <td class="row-line-number">132</td>
                                     <td class="row-source"><pre>        (ids[0], ids[1]) = (market.yesID, market.noID);</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">162</td>
+                                    <td class="row-line-number">133</td>
                                     <td class="row-source"><pre>        uint256[] memory amounts = new uint256[](2);</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">163</td>
-                                    <td class="row-source"><pre>        (amounts[0], amounts[1]) = (yesOwed, noOwed);</pre></td>
+                                    <td class="row-line-number">134</td>
+                                    <td class="row-source"><pre>        (amounts[0], amounts[1]) = (yesAmount, noAmount);</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">164</td>
+                                    <td class="row-line-number">135</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">165</td>
-                                    <td class="row-source"><pre>        s_markets[marketID].lpSupply = market.lpSupply - amount;</pre></td>
+                                    <td class="row-line-number">136</td>
+                                    <td class="row-source"><pre>        uint256 yesReserve = balanceOf(address(this), market.yesID);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">137</td>
+                                    <td class="row-source"><pre>        uint256 noReserve = balanceOf(address(this), market.noID);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">138</td>
+                                    <td class="row-source"><pre>        uint256 lpOwed;</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">166</td>
+                                    <td class="row-line-number">139</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">167</td>
-                                    <td class="row-source"><pre>        _burn(msg.sender, market.liquidityID, amount);</pre></td>
+                                    <td class="row-line-number">140</td>
+                                    <td class="row-source"><pre>        if (market.lpSupply == 0) {</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">168</td>
-                                    <td class="row-source"><pre>        _safeBatchTransferFrom(address(this), msg.sender, ids, amounts, &quot;&quot;);</pre></td>
+                                    <td class="row-line-number">141</td>
+                                    <td class="row-source"><pre>            lpOwed = Math.sqrt(yesAmount * noAmount);</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">169</td>
-                                    <td class="row-source"><pre>    }</pre></td>
+                                    <td class="row-line-number">142</td>
+                                    <td class="row-source"><pre>        } else {</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">143</td>
+                                    <td class="row-source"><pre>            lpOwed = Math.min(yesAmount * market.lpSupply / yesReserve, noAmount * market.lpSupply / noReserve);</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">170</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">171</td>
-                                    <td class="row-source"><pre>    /// @notice Swaps one outcome token for the other through the constant-product AMM (0.3% fee)</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">172</td>
-                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to swap in</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">173</td>
-                                    <td class="row-source"><pre>    /// @param tokenInID The token ID of the outcome token being sold</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">174</td>
-                                    <td class="row-source"><pre>    /// @param amountIn The amount of input tokens to swap</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">175</td>
-                                    <td class="row-source"><pre>    function swap(uint256 marketID, uint256 tokenInID, uint256 amountIn) external {</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">176</td>
-                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">177</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">178</td>
-                                    <td class="row-source"><pre>        require(market.oracle != address(0), &quot;market DNE&quot;);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">179</td>
-                                    <td class="row-source"><pre>        require(market.winningID == 0, &quot;market closed&quot;);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">180</td>
-                                    <td class="row-source"><pre>        require(amountIn &gt; 0, &quot;zero in&quot;);</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">181</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">182</td>
-                                    <td class="row-source"><pre>        bool isYesIn = false;</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">183</td>
-                                    <td class="row-source"><pre>        if (tokenInID == market.yesID) {</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">184</td>
-                                    <td class="row-source"><pre>            isYesIn = true;</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">185</td>
-                                    <td class="row-source"><pre>        } else if (tokenInID != market.noID) {</pre></td>
-                                </tr>
-                                <tr class="row-line-uncovered">
-                                    <td class="row-line-number">186</td>
-                                    <td class="row-source"><pre>            assert(false); // invalid token</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">187</td>
+                                    <td class="row-line-number">144</td>
                                     <td class="row-source"><pre>        }</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">188</td>
+                                    <td class="row-line-number">145</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
+                                    <td class="row-line-number">146</td>
+                                    <td class="row-source"><pre>        s_markets[marketID].lpSupply = market.lpSupply + lpOwed;</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">147</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">148</td>
+                                    <td class="row-source"><pre>        _safeBatchTransferFrom(msg.sender, address(this), ids, amounts, &quot;&quot;);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">149</td>
+                                    <td class="row-source"><pre>        _mint(msg.sender, market.liquidityID, lpOwed, &quot;&quot;);</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">150</td>
+                                    <td class="row-source"><pre>    }</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">151</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">152</td>
+                                    <td class="row-source"><pre>    /// @notice Burns LP tokens to withdraw a proportional share of yes and no tokens</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">153</td>
+                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to withdraw liquidity from</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">154</td>
+                                    <td class="row-source"><pre>    /// @param amount The amount of LP tokens to burn</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">155</td>
+                                    <td class="row-source"><pre>    function withdrawLiquidity(uint256 marketID, uint256 amount) external {</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">156</td>
+                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">157</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">158</td>
+                                    <td class="row-source"><pre>        uint256 yesReserve = balanceOf(address(this), market.yesID);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">159</td>
+                                    <td class="row-source"><pre>        uint256 noReserve = balanceOf(address(this), market.noID);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">160</td>
+                                    <td class="row-source"><pre>        uint256 yesOwed = (yesReserve * amount) / market.lpSupply;</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">161</td>
+                                    <td class="row-source"><pre>        uint256 noOwed = (noReserve * amount) / market.lpSupply;</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">162</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">163</td>
+                                    <td class="row-source"><pre>        uint256[] memory ids = new uint256[](2);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">164</td>
+                                    <td class="row-source"><pre>        (ids[0], ids[1]) = (market.yesID, market.noID);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">165</td>
+                                    <td class="row-source"><pre>        uint256[] memory amounts = new uint256[](2);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">166</td>
+                                    <td class="row-source"><pre>        (amounts[0], amounts[1]) = (yesOwed, noOwed);</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">167</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">168</td>
+                                    <td class="row-source"><pre>        s_markets[marketID].lpSupply = market.lpSupply - amount;</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">169</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">170</td>
+                                    <td class="row-source"><pre>        _burn(msg.sender, market.liquidityID, amount);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">171</td>
+                                    <td class="row-source"><pre>        _safeBatchTransferFrom(address(this), msg.sender, ids, amounts, &quot;&quot;);</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">172</td>
+                                    <td class="row-source"><pre>    }</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">173</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">174</td>
+                                    <td class="row-source"><pre>    /// @notice Swaps one outcome token for the other through the constant-product AMM (0.3% fee)</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">175</td>
+                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to swap in</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">176</td>
+                                    <td class="row-source"><pre>    /// @param tokenInID The token ID of the outcome token being sold</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">177</td>
+                                    <td class="row-source"><pre>    /// @param amountIn The amount of input tokens to swap</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">178</td>
+                                    <td class="row-source"><pre>    function swap(uint256 marketID, uint256 tokenInID, uint256 amountIn) external {</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">179</td>
+                                    <td class="row-source"><pre>        Market memory market = s_markets[marketID];</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">180</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">181</td>
+                                    <td class="row-source"><pre>        require(market.oracle != address(0), &quot;market DNE&quot;);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">182</td>
+                                    <td class="row-source"><pre>        require(market.winningID == 0, &quot;market closed&quot;);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">183</td>
+                                    <td class="row-source"><pre>        require(amountIn &gt; 0, &quot;zero in&quot;);</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">184</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">185</td>
+                                    <td class="row-source"><pre>        bool isYesIn = false;</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">186</td>
+                                    <td class="row-source"><pre>        if (tokenInID == market.yesID) {</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">187</td>
+                                    <td class="row-source"><pre>            isYesIn = true;</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">188</td>
+                                    <td class="row-source"><pre>        } else if (tokenInID != market.noID) {</pre></td>
+                                </tr>
+                                <tr class="row-line-uncovered">
                                     <td class="row-line-number">189</td>
-                                    <td class="row-source"><pre>        uint256 tokenOutID = isYesIn ? market.noID : market.yesID;</pre></td>
+                                    <td class="row-source"><pre>            assert(false); // invalid token</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">190</td>
+                                    <td class="row-source"><pre>        }</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">191</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">191</td>
-                                    <td class="row-source"><pre>        uint256 reserveIn = balanceOf(address(this), tokenInID);</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
                                     <td class="row-line-number">192</td>
-                                    <td class="row-source"><pre>        uint256 reserveOut = balanceOf(address(this), tokenOutID);</pre></td>
+                                    <td class="row-source"><pre>        uint256 tokenOutID = isYesIn ? market.noID : market.yesID;</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">193</td>
@@ -22573,138 +22573,150 @@ footer {
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">194</td>
-                                    <td class="row-source"><pre>        require(reserveIn &gt; 0 &amp;&amp; reserveOut &gt; 0, &quot;no liquidity&quot;);</pre></td>
+                                    <td class="row-source"><pre>        uint256 reserveIn = balanceOf(address(this), tokenInID);</pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">195</td>
-                                    <td class="row-source"><pre></pre></td>
+                                    <td class="row-source"><pre>        uint256 reserveOut = balanceOf(address(this), tokenOutID);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">196</td>
-                                    <td class="row-source"><pre>        // --- fee (0.3%) ---</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">197</td>
-                                    <td class="row-source"><pre>        uint256 amountOut = (reserveOut * amountIn * 997) / ((reserveIn + amountIn) * 1000);</pre></td>
+                                    <td class="row-source"><pre>        require(reserveIn &gt; 0 &amp;&amp; reserveOut &gt; 0, &quot;no liquidity&quot;);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">198</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr class="row-line-covered">
+                                <tr>
                                     <td class="row-line-number">199</td>
-                                    <td class="row-source"><pre>        require(amountOut &lt; reserveOut, &quot;insufficient liquidity&quot;);</pre></td>
+                                    <td class="row-source"><pre>        // --- fee (0.3%) ---</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">200</td>
+                                    <td class="row-source"><pre>        uint256 amountOut = (reserveOut * amountIn * 997) / ((reserveIn + amountIn) * 1000);</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">200</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
                                     <td class="row-line-number">201</td>
-                                    <td class="row-source"><pre>        _safeTransferFrom(msg.sender, address(this), tokenInID, amountIn, &quot;&quot;);</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
                                     <td class="row-line-number">202</td>
-                                    <td class="row-source"><pre>        _safeTransferFrom(address(this), msg.sender, tokenOutID, amountOut, &quot;&quot;);</pre></td>
+                                    <td class="row-source"><pre>        require(amountOut &lt; reserveOut, &quot;insufficient liquidity&quot;);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">203</td>
-                                    <td class="row-source"><pre>    }</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">204</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
-                                <tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">204</td>
+                                    <td class="row-source"><pre>        _safeTransferFrom(msg.sender, address(this), tokenInID, amountIn, &quot;&quot;);</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">205</td>
-                                    <td class="row-source"><pre>    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/</pre></td>
+                                    <td class="row-source"><pre>        _safeTransferFrom(address(this), msg.sender, tokenOutID, amountOut, &quot;&quot;);</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">206</td>
-                                    <td class="row-source"><pre>    /*                          GETTERS                           */</pre></td>
+                                    <td class="row-source"><pre>    }</pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">207</td>
-                                    <td class="row-source"><pre>    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/</pre></td>
+                                    <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr>
                                     <td class="row-line-number">208</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">209</td>
-                                    <td class="row-source"><pre>    /// @notice Returns the market struct for a given market ID</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">210</td>
-                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to query</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">211</td>
-                                    <td class="row-source"><pre>    /// @return The Market struct containing the market&#39;s state</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">212</td>
-                                    <td class="row-source"><pre>    function getMarket(uint256 marketID) external view returns (Market memory) {</pre></td>
-                                </tr>
-                                <tr class="row-line-covered">
-                                    <td class="row-line-number">213</td>
-                                    <td class="row-source"><pre>        return s_markets[marketID];</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">214</td>
-                                    <td class="row-source"><pre>    }</pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">215</td>
-                                    <td class="row-source"><pre></pre></td>
-                                </tr>
-                                <tr>
-                                    <td class="row-line-number">216</td>
                                     <td class="row-source"><pre>    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">217</td>
-                                    <td class="row-source"><pre>    /*                          PRIVATE                           */</pre></td>
+                                    <td class="row-line-number">209</td>
+                                    <td class="row-source"><pre>    /*                          GETTERS                           */</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">218</td>
+                                    <td class="row-line-number">210</td>
                                     <td class="row-source"><pre>    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">219</td>
+                                    <td class="row-line-number">211</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">220</td>
-                                    <td class="row-source"><pre>    /// @notice Derives a deterministic ID from the chain ID, contract address, and nonce</pre></td>
+                                    <td class="row-line-number">212</td>
+                                    <td class="row-source"><pre>    /// @notice Returns the market struct for a given market ID</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">221</td>
-                                    <td class="row-source"><pre>    /// @param nonce The nonce used for ID generation</pre></td>
+                                    <td class="row-line-number">213</td>
+                                    <td class="row-source"><pre>    /// @param marketID The ID of the market to query</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">222</td>
-                                    <td class="row-source"><pre>    /// @return The derived unique ID</pre></td>
+                                    <td class="row-line-number">214</td>
+                                    <td class="row-source"><pre>    /// @return The Market struct containing the market&#39;s state</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">223</td>
-                                    <td class="row-source"><pre>    function _newID(uint256 nonce) private view returns (uint256) {</pre></td>
+                                    <td class="row-line-number">215</td>
+                                    <td class="row-source"><pre>    function getMarket(uint256 marketID) external view returns (Market memory) {</pre></td>
                                 </tr>
                                 <tr class="row-line-covered">
-                                    <td class="row-line-number">224</td>
-                                    <td class="row-source"><pre>        return uint256(keccak256(abi.encode(block.chainid, address(this), nonce)));</pre></td>
+                                    <td class="row-line-number">216</td>
+                                    <td class="row-source"><pre>        return s_markets[marketID];</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">225</td>
+                                    <td class="row-line-number">217</td>
                                     <td class="row-source"><pre>    }</pre></td>
                                 </tr>
                                 <tr>
+                                    <td class="row-line-number">218</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">219</td>
+                                    <td class="row-source"><pre>    /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">220</td>
+                                    <td class="row-source"><pre>    /*                          PRIVATE                           */</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">221</td>
+                                    <td class="row-source"><pre>    /*.•°:°.´+˚.*°.˚:*.´•*.+°.•°:´*.´•*.•°.•°:°.´:•˚°.*°.˚:*.´+°.•*/</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">222</td>
+                                    <td class="row-source"><pre></pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">223</td>
+                                    <td class="row-source"><pre>    /// @notice Derives a deterministic ID from the chain ID, contract address, and nonce</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">224</td>
+                                    <td class="row-source"><pre>    /// @param nonce The nonce used for ID generation</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">225</td>
+                                    <td class="row-source"><pre>    /// @return The derived unique ID</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
                                     <td class="row-line-number">226</td>
+                                    <td class="row-source"><pre>    function _newID(uint256 nonce) private view returns (uint256) {</pre></td>
+                                </tr>
+                                <tr class="row-line-covered">
+                                    <td class="row-line-number">227</td>
+                                    <td class="row-source"><pre>        return uint256(keccak256(abi.encode(block.chainid, address(this), nonce)));</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">228</td>
+                                    <td class="row-source"><pre>    }</pre></td>
+                                </tr>
+                                <tr>
+                                    <td class="row-line-number">229</td>
                                     <td class="row-source"><pre>}</pre></td>
                                 </tr>
                                 <tr>
-                                    <td class="row-line-number">227</td>
+                                    <td class="row-line-number">230</td>
                                     <td class="row-source"><pre></pre></td>
                                 </tr>
                             </table>
@@ -23458,7 +23470,7 @@ footer {
 
         <!-- Footer -->
         <footer>
-            <div>Report generated by <a href="https://github.com/crytic/echidna" target="_blank">Echidna</a> on May 26, 2026 at 23:00:21 UTC</div>
+            <div>Report generated by <a href="https://github.com/crytic/echidna" target="_blank">Echidna</a> on May 26, 2026 at 23:15:25 UTC</div>
         </footer>
     </div>
     <script>
