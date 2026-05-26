@@ -34,7 +34,7 @@ jobs:
       - name: Run Echidna
         id: echidna
         continue-on-error: true
-        run: echidna test/echidna/PredictionMarket.echidna.t.sol --contract PredictionMarketFuzz --config echidna.yaml --format text 2>&1 | tee echidna-output.txt
+        run: echidna test/fuzz/PredictionMarket.t.sol --contract PredictionMarketFuzz --config echidna.yaml --format text 2>&1 | tee echidna-output.txt
 
       - name: Select coverage report
         id: coverage
