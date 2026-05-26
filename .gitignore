@@ -32,9 +32,12 @@ out/
 # coverage report
 lcov.info
 
-# Echidna
-echidna-corpus/
+# Echidna / Medusa / Slither
 crytic-export/
+echidna-corpus/
+medusa-corpus/
+.medusa-artifact-hash
+slither_results.json
 
 # editor files
 .vscode/

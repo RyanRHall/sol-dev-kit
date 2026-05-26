@@ -36,7 +36,12 @@ solhint 'src/**/*.sol'
 
 ### Echidna
 ```bash
-echidna test/echidna/PredictionMarket.echidna.t.sol --contract PredictionMarketFuzz --config echidna.yaml
+echidna test/fuzz/PredictionMarket.t.sol --contract PredictionMarketFuzz --config echidna.yaml
+```
+
+### Medusa
+```bash
+medusa fuzz
 ```
 
 ### Halmos

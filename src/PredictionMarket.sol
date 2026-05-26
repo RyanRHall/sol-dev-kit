@@ -6,8 +6,12 @@ import {ERC1155} from "@openzeppelin-contracts/token/ERC1155/ERC1155.sol";
 import {Ownable} from "@openzeppelin-contracts/access/Ownable.sol";
 import {SafeERC20} from "@openzeppelin-contracts/token/ERC20/utils/SafeERC20.sol";
 import {Math} from "@openzeppelin-contracts/utils/math/Math.sol";
+import {ERC1155Holder} from "@openzeppelin-contracts/token/ERC1155/utils/ERC1155Holder.sol";
+import {IERC1155Receiver} from "@openzeppelin-contracts/token/ERC1155/IERC1155Receiver.sol";
+import {IERC1155} from "@openzeppelin-contracts/token/ERC1155/IERC1155.sol";
+import {IERC1155MetadataURI} from "@openzeppelin-contracts/token/ERC1155/extensions/IERC1155MetadataURI.sol";
 
-contract PredictionMarket is ERC1155, Ownable {
+contract PredictionMarket is ERC1155, Ownable, ERC1155Holder {
     using SafeERC20 for IERC20;
 
     struct Market {
@@ -26,6 +30,11 @@ contract PredictionMarket is ERC1155, Ownable {
     /// @param collateralToken The ERC-20 token used as collateral for all markets
     constructor(IERC20 collateralToken) ERC1155("") Ownable(msg.sender) {
         COLLATERAL_TOKEN = collateralToken;
+    }
+
+    function supportsInterface(bytes4 interfaceId) public view virtual override(ERC1155Holder, ERC1155) returns (bool) {
+        return interfaceId == type(IERC1155Receiver).interfaceId || interfaceId == type(IERC1155).interfaceId
+            || interfaceId == type(IERC1155MetadataURI).interfaceId || super.supportsInterface(interfaceId);
     }
 
     /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/
@@ -110,7 +119,11 @@ contract PredictionMarket is ERC1155, Ownable {
     /// @param yesAmount The amount of yes tokens to deposit
     /// @param noAmount The amount of no tokens to deposit
     function supplyLiquidity(uint256 marketID, uint256 yesAmount, uint256 noAmount) external {
+        require(yesAmount > 0 && noAmount > 0, "zero amounts");
+
         Market memory market = s_markets[marketID];
+
+        require(market.yesID != 0, "market DNE");
 
         uint256[] memory ids = new uint256[](2);
         (ids[0], ids[1]) = (market.yesID, market.noID);
@@ -170,7 +183,7 @@ contract PredictionMarket is ERC1155, Ownable {
         if (tokenInID == market.yesID) {
             isYesIn = true;
         } else if (tokenInID != market.noID) {
-            revert("invalid token");
+            assert(false); // invalid token
         }
 
         uint256 tokenOutID = isYesIn ? market.noID : market.yesID;

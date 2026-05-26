@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: write
+      actions: write
     defaults:
       run:
         shell: devenv shell bash -- -e {0}
@@ -30,4 +32,52 @@ jobs:
         run: forge compile
 
       - name: Run Echidna
-        run: echidna test/echidna/PredictionMarket.echidna.t.sol --contract PredictionMarketFuzz --config echidna.yaml --format text
+        id: echidna
+        continue-on-error: true
+        run: echidna test/echidna/PredictionMarket.echidna.t.sol --contract PredictionMarketFuzz --config echidna.yaml --format text 2>&1 | tee echidna-output.txt
+
+      - name: Select coverage report
+        id: coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$(ls -1t echidna-corpus/covered.*.html 2>/dev/null | head -n 1 || true)"
+          if [[ -n "$report" ]]; then
+            echo "has_html=true" >> "$GITHUB_OUTPUT"
+            echo "report_path=$report" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_html=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload coverage report
+        if: steps.coverage.outputs.has_html == 'true'
+        id: coverage-artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: echidna-coverage-report
+          path: ${{ steps.coverage.outputs.report_path }}
+          if-no-files-found: error
+
+      - name: Wrap output
+        shell: bash
+        env:
+          ARTIFACT_URL: ${{ steps.coverage-artifact.outputs.artifact-url }}
+        run: |
+          if [[ "${{ steps.coverage.outputs.has_html }}" == "true" ]]; then
+            url="${ARTIFACT_URL:-${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}}"
+            .github/scripts/make-pr-comment.sh "${{ steps.echidna.outcome }}" "Echidna Fuzz Coverage" \
+              --link "$url" "Echidna coverage report" echidna-comment.md
+          else
+            .github/scripts/make-pr-comment.sh "${{ steps.echidna.outcome }}" "Echidna Fuzz Coverage" \
+              --no-report echidna-comment.md
+          fi
+
+      - name: Comment PR
+        uses: marocchino/sticky-pull-request-comment@v3
+        with:
+          header: echidna
+          path: echidna-comment.md
+
+      - name: Fail on findings
+        if: steps.echidna.outcome == 'failure'
+        run: exit 1

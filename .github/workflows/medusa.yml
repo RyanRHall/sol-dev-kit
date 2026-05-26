@@ -1,0 +1,80 @@
+name: Test
+
+on: pull_request
+
+jobs:
+  check:
+    name: Medusa Fuzz
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: write
+    defaults:
+      run:
+        shell: devenv shell bash -- -e {0}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v31
+
+      - uses: cachix/cachix-action@v16
+        with:
+          name: devenv
+
+      - name: Install devenv
+        shell: bash
+        run: nix profile add nixpkgs#devenv
+
+      - name: Run Medusa
+        id: medusa
+        continue-on-error: true
+        run: medusa fuzz
+
+      - name: Select coverage report
+        id: coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="crytic-export/coverage/coverage_report.html"
+          if [[ -f "$report" ]]; then
+            echo "has_html=true" >> "$GITHUB_OUTPUT"
+            echo "report_path=$report" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_html=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload coverage report
+        if: steps.coverage.outputs.has_html == 'true'
+        id: coverage-artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: medusa-coverage-report
+          path: ${{ steps.coverage.outputs.report_path }}
+          if-no-files-found: error
+
+      - name: Wrap output
+        shell: bash
+        env:
+          ARTIFACT_URL: ${{ steps.coverage-artifact.outputs.artifact-url }}
+        run: |
+          if [[ "${{ steps.coverage.outputs.has_html }}" == "true" ]]; then
+            url="${ARTIFACT_URL:-${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}}"
+            .github/scripts/make-pr-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
+              --link "$url" "Medusa coverage report" medusa-comment.md
+          else
+            .github/scripts/make-pr-comment.sh "${{ steps.medusa.outcome }}" "Medusa Fuzz Coverage" \
+              --no-report medusa-comment.md
+          fi
+
+      - name: Comment PR
+        uses: marocchino/sticky-pull-request-comment@v3
+        with:
+          header: medusa
+          path: medusa-comment.md
+
+      - name: Fail on findings
+        if: steps.medusa.outcome == 'failure'
+        run: exit 1
