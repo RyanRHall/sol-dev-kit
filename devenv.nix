@@ -2,11 +2,12 @@
 
 {
   packages = [
+    pkgs.echidna
     pkgs.git
+    pkgs.glow
+    pkgs.lcov
     pkgs.lintspec
     pkgs.slither-analyzer
-    pkgs.echidna
-    pkgs.glow
   ];
 
   languages.solidity.enable = true;
